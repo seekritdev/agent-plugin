@@ -1,0 +1,17 @@
+{
+  "name": "seekrit",
+  "owner": {
+    "name": "seekrit",
+    "email": "hello@seekrit.dev"
+  },
+  "metadata": {
+    "description": "seekrit's plugin for Claude Code, published from the seekritdev/agent-plugin repository."
+  },
+  "plugins": [
+    {
+      "name": "seekrit",
+      "source": "./",
+      "description": "Zero-knowledge secrets for AI agents: both seekrit MCP servers plus the skills for using them without writing a value to disk."
+    }
+  ]
+}

@@ -4,7 +4,10 @@
     "seekrit": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@seekrit/mcp"]
+      "args": [
+        "-y",
+        "@seekrit/mcp@0.17.0"
+      ]
     },
     "seekrit-cloud": {
       "type": "streamable-http",

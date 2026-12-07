@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "seekrit": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@seekrit/mcp@0.17.0"
+      ]
+    },
+    "seekrit-cloud": {
+      "type": "http",
+      "url": "https://mcp.seekrit.dev/mcp"
+    }
+  }
+}

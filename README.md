@@ -14,6 +14,17 @@ The installer detects the agents you have and translates the plugin into each
 one's native format — Claude Code, Codex, Cursor, GitHub Copilot, Kiro, VS Code,
 ChatGPT, Gemini CLI, and others.
 
+In Claude Code you can also install it natively, since this repository is its
+own plugin marketplace:
+
+```
+/plugin install seekrit --marketplace seekritdev/agent-plugin
+```
+
+That one-step form needs Claude Code 2.1.275 or later. On an older version, run
+`/plugin marketplace add seekritdev/agent-plugin` and then
+`/plugin install seekrit@seekrit`.
+
 ## What's inside
 
 | Component | Purpose |
@@ -21,7 +32,7 @@ ChatGPT, Gemini CLI, and others.
 | **`seekrit-secrets`** skill | Store and use encrypted secrets: `run_command` / `seekrit run` instead of `.env`, the resource model, bootstrap from nothing, how to model a tenant |
 | **`seekrit-agent-keys`** skill | Give untrusted code an API key it cannot read, via the egress proxy and `{{seekrit:NAME}}` placeholders behind a default-deny allowlist |
 | **`seekrit-paperclip`** skill | Handling credentials from inside [Paperclip](https://docs.paperclip.ing): what must never go in an adapter env map or an issue comment, and why a seekrit secret cannot be a Paperclip `secret_ref` |
-| **`seekrit`** MCP server | Local, stdio (`npx -y @seekrit/mcp`). Everything that touches a secret value — decryption happens here, next to your key |
+| **`seekrit`** MCP server | Local, stdio (`npx -y @seekrit/mcp@<version>`). Everything that touches a secret value — decryption happens here, next to your key |
 | **`seekrit-cloud`** MCP server | Hosted, `mcp.seekrit.dev`. Metadata and management with no install; structurally cannot decrypt |
 
 The two servers split along seekrit's encryption boundary: the hosted one never
@@ -50,8 +61,14 @@ in-band, no browser and no card — then persist it with
 
 ## Notes
 
-- The stdio server is intentionally **unpinned** (`npx -y @seekrit/mcp`) so an
-  install never goes stale against the published package.
+- The stdio server is pinned to the exact `@seekrit/mcp` release this plugin
+  version was cut with, and the plugin's `version` is that same number. Each
+  `@seekrit/mcp` release moves the pin, so updating the plugin updates the
+  server. The Claude plugin directory does not accept an unpinned launcher.
+- The repository carries two manifest layouts for the same skills and servers:
+  `plugin.json` and `mcp.json` at the root for the
+  [Agent Plugins](https://agent-plugins.org) spec, and `.claude-plugin/` plus
+  `.mcp.json` for Claude Code, which `npx plugins add` also reads.
 - Requires Node 20+ for the local server. The hosted server needs nothing.
 - Docs: <https://seekrit.dev/docs/guides/ai-agents>
 

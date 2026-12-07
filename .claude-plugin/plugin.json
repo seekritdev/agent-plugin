@@ -1,0 +1,33 @@
+{
+  "name": "seekrit",
+  "version": "0.17.0",
+  "description": "seekrit (https://seekrit.dev): a zero-knowledge secrets manager and credential broker for AI agents. Store and inject credentials without ever writing a value to disk.",
+  "author": {
+    "name": "seekrit",
+    "email": "hello@seekrit.dev",
+    "url": "https://seekrit.dev"
+  },
+  "homepage": "https://seekrit.dev/docs/guides/ai-agents/plugin",
+  "repository": "https://github.com/seekritdev/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "secrets",
+    "credentials",
+    "api-keys",
+    "dotenv",
+    "encryption",
+    "zero-knowledge",
+    "egress-proxy"
+  ],
+  "documentationUrl": "https://seekrit.dev/docs/guides/ai-agents/plugin",
+  "supportUrl": "mailto:hello@seekrit.dev",
+  "privacyPolicyUrl": "https://seekrit.dev/privacy",
+  "termsOfServiceUrl": "https://seekrit.dev/terms",
+  "network": {
+    "hosts": [
+      "api.seekrit.dev",
+      "mcp.seekrit.dev",
+      "registry.npmjs.org"
+    ]
+  }
+}
