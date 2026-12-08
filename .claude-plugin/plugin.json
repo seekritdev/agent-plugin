@@ -1,6 +1,6 @@
 {
   "name": "seekrit",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "description": "seekrit (https://seekrit.dev): a zero-knowledge secrets manager and credential broker for AI agents. Store and inject credentials without ever writing a value to disk.",
   "author": {
     "name": "seekrit",
