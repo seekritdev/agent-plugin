@@ -6,7 +6,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@seekrit/mcp@0.22.0"
+        "@seekrit/mcp@0.22.1"
       ]
     },
     "seekrit-cloud": {
